@@ -85,7 +85,28 @@ Or download the zip file and extract it.
    ```
 4. Access the admin interface via the localhost link in the console.
 
-### 4. Screenshots
+### 4. Docker Compose
+From the repository root, start the customer frontend, admin interface, backend, and MongoDB:
+
+```bash
+docker-compose up --build
+```
+
+- Customer frontend: `http://localhost:8080`
+- Admin interface: `http://localhost:8081`
+- The frontends proxy API and image requests to the backend.
+- MongoDB is isolated on an internal network and has no published host port.
+- MongoDB data and uploaded images persist in Docker volumes after containers stop.
+
+For local startup, Compose supplies development defaults for MongoDB credentials and the
+JWT/Stripe keys. Before deployment, set `MONGO_ROOT_USERNAME`, `MONGO_ROOT_PASSWORD`,
+`JWT_SECRET`, and `STRIPE_SECRET_KEY` in the environment or a root `.env` file. Use a real
+Stripe test key for checkout; the placeholder only allows the backend to start.
+
+Stop the containers with `docker-compose down`. To remove the persisted database and
+uploads as well, run `docker-compose down --volumes`.
+
+### 5. Screenshots
 Here is a walkthrough of the "QuickBite" application with screenshots for key functionalities:
 
 #### User Interface
@@ -113,4 +134,3 @@ Here is a walkthrough of the "QuickBite" application with screenshots for key fu
 
 - **Orders View**  
   ![Admin Orders View](Project_Screenshots/Admin_OrdersView.png)
-
