@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>השוואת גודל תמונות Docker</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 48px;
+      color: #172033;
+      background: #f3f6fb;
+      font: 20px/1.5 "Segoe UI", Arial, sans-serif;
+    }
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 40px;
+      border-radius: 20px;
+      background: white;
+      box-shadow: 0 12px 40px #17203318;
+    }
+    h1 { margin-top: 0; font-size: 34px; }
+    p { color: #526078; }
+    table {
+      width: 100%;
+      margin-top: 28px;
+      border-collapse: collapse;
+      text-align: right;
+    }
+    th, td { padding: 18px 16px; border-bottom: 1px solid #e4e9f1; }
+    th { color: #526078; background: #f7f9fc; }
+    .after { color: #087443; font-weight: 700; }
+    .saved {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 20px;
+      color: #087443;
+      background: #e7f7ef;
+      font-weight: 700;
+    }
+    footer { margin-top: 26px; font-size: 15px; color: #69758a; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>גודל תמונות Docker — לפני ואחרי</h1>
+    <p>נמדד ב־Docker לאחר בנייה, באמצעות docker image inspect.</p>
+    <table>
+      <thead>
+        <tr><th>תמונה</th><th>לפני</th><th>אחרי</th><th>הקטנה</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Frontend</td><td>71.1 MiB</td><td class="after">23.2 MiB</td><td><span class="saved">67.4%</span></td></tr>
+        <tr><td>Admin</td><td>60.5 MiB</td><td class="after">12.6 MiB</td><td><span class="saved">79.2%</span></td></tr>
+        <tr><td>Backend</td><td>220.5 MiB</td><td class="after">184.5 MiB</td><td><span class="saved">16.3%</span></td></tr>
+      </tbody>
+    </table>
+    <footer>לפני ואחרי מבוססים על docker image inspect; MiB = 1,048,576 bytes.</footer>
+  </main>
+</body>
+</html>

@@ -86,6 +86,17 @@ Or download the zip file and extract it.
 4. Access the admin interface via the localhost link in the console.
 
 ### 4. Docker Compose
+Before starting, create the local environment files from the examples and replace
+the sample values with strong, private values:
+
+```powershell
+Copy-Item .env.example .env
+Copy-Item Backend\.env.example Backend\.env
+```
+
+Do not commit either `.env` file. The MongoDB password in `Backend/.env` must match
+`MONGO_INITDB_ROOT_PASSWORD` in the root `.env`.
+
 From the repository root, start the customer frontend, admin interface, backend, and MongoDB:
 
 ```bash
@@ -97,11 +108,10 @@ docker-compose up --build
 - The frontends proxy API and image requests to the backend.
 - MongoDB is isolated on an internal network and has no published host port.
 - MongoDB data and uploaded images persist in Docker volumes after containers stop.
-
-For local startup, Compose supplies development defaults for MongoDB credentials and the
-JWT/Stripe keys. Before deployment, set `MONGO_ROOT_USERNAME`, `MONGO_ROOT_PASSWORD`,
-`JWT_SECRET`, and `STRIPE_SECRET_KEY` in the environment or a root `.env` file. Use a real
-Stripe test key for checkout; the placeholder only allows the backend to start.
+- The frontend and admin containers run Nginx as an unprivileged user on port 8080.
+- The backend runs as the unprivileged `node` user.
+- MongoDB settings are in the root `.env`; backend settings, including JWT and Stripe
+  secrets, are in `Backend/.env`. Use a real Stripe test key for checkout.
 
 Stop the containers with `docker-compose down`. To remove the persisted database and
 uploads as well, run `docker-compose down --volumes`.
